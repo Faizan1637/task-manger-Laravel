@@ -1,4 +1,4 @@
-# Task Manager App
+# Task Manager Application
 
 A small Laravel app for creating, reading, updating, and deleting tasks, with an optional receipt image on each task.
 
