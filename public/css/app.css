@@ -1,0 +1,207 @@
+:root {
+    color-scheme: light;
+    --ink: #1c1915;
+    --muted: #5e574e;
+    --line: #e4dcd0;
+    --paper: #f6f1e8;
+    --card: #fffdf9;
+    --accent: #9a3412;
+    --accent-ink: #fff7ed;
+    --ok: #166534;
+    --ok-bg: #dcfce7;
+    --progress: #9a3412;
+    --progress-bg: #ffedd5;
+    --pending: #57534e;
+    --pending-bg: #f5f5f4;
+    --danger: #9f1239;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI", Candara, sans-serif;
+}
+
+a { color: inherit; }
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.wrap {
+    width: min(880px, calc(100% - 2rem));
+    margin: 2rem auto 4rem;
+}
+
+h1 {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+    line-height: 1.15;
+}
+
+h2 { margin: 0; font-size: 1.2rem; }
+
+.lede, .hint, .excerpt, .notes {
+    color: var(--muted);
+}
+
+.notes { white-space: pre-wrap; }
+
+.page-head { margin-bottom: 1.5rem; }
+
+.flash {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-radius: 8px;
+}
+
+.empty, .task-card, form.stack {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.empty {
+    padding: 2rem 1.25rem;
+}
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+}
+
+.task-card h2 a { text-decoration: none; }
+.task-card h2 a:hover { text-decoration: underline; }
+
+.card-side {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.thumb, .preview img, .receipt img {
+    display: block;
+    object-fit: cover;
+    background: var(--paper);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+
+.thumb { width: 72px; height: 72px; }
+
+.receipt img, .preview img {
+    width: min(100%, 420px);
+    max-height: 360px;
+}
+
+.status {
+    display: inline-block;
+    margin: 0 0 0.35rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.status-pending { color: var(--pending); background: var(--pending-bg); }
+.status-in_progress { color: var(--progress); background: var(--progress-bg); }
+.status-done { color: var(--ok); background: var(--ok-bg); }
+
+form.stack { padding: 1.25rem; display: grid; gap: 0.35rem; }
+
+label { display: grid; gap: 0.3rem; font-weight: 650; margin-top: 0.6rem; }
+
+label.check {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    font-weight: 500;
+}
+
+input[type="text"], textarea, select {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #d6cec3;
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+}
+
+input[type="file"] {
+    font: inherit;
+    color: var(--muted);
+}
+
+textarea { resize: vertical; }
+
+.error { margin: 0.15rem 0 0; color: var(--danger); font-size: 0.92rem; }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+button, .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button.secondary, button.secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+button.danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid #fecdd3;
+}
+
+.actions form { margin: 0; }
+
+@media (max-width: 640px) {
+    .task-card, .card-side { flex-direction: column; align-items: flex-start; }
+    .site-header { align-items: flex-start; }
+}
